@@ -1,0 +1,6 @@
+@StudyHub.GraphQLAPIWebApp.LocNT_HostAddress = http://localhost:5134
+
+GET {{StudyHub.GraphQLAPIWebApp.LocNT_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="StudyHub.Entities.LocNT/StudyHub.Entities.LocNT.csproj" />
+  <Project Path="StudyHub.GraphQLAPIWebApp.LocNT/StudyHub.GraphQLAPIWebApp.LocNT.csproj" />
+  <Project Path="StudyHub.Repositories.LocNT/StudyHub.Repositories.LocNT.csproj" />
+  <Project Path="StudyHub.Services.LocNT/StudyHub.Services.LocNT.csproj" />
+</Solution>
