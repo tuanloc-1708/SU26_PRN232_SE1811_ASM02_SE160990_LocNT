@@ -1,7 +1,7 @@
 using StudyHub.Entities.LocNT.Models;
 using StudyHub.Services.LocNT;
 using StudyHub.Services.LocNT.DTOs.Announcement;
-using Microsoft.AspNetCore.Authorization;
+using HotChocolate.Authorization;
 
 namespace StudyHub.GraphQLAPIWebApp.LocNT.GraphQL;
 

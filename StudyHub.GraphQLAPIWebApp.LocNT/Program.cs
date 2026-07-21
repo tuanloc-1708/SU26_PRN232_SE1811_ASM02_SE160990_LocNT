@@ -44,12 +44,14 @@ builder.Services.AddAuthorization();
 // ─── 5. GraphQL Server (HotChocolate) ─────────────────────────────────────────
 builder.Services
     .AddGraphQLServer()
+    .AddAuthorization()
     .AddQueryType<Queries>()
     .AddMutationType<Mutations>()
     .AddTypeExtension<AuthMutation>()   // Extend Mutations với Login / Register
     .AddFiltering()
     .AddSorting()
-    .BindRuntimeType<DateTime, DateTimeType>();
+    .BindRuntimeType<DateTime, DateTimeType>()
+    .ModifyRequestOptions(opt => opt.IncludeExceptionDetails = builder.Environment.IsDevelopment());
 
 var app = builder.Build();
 
