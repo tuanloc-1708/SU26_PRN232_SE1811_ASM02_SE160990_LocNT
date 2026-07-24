@@ -81,8 +81,11 @@ public class AnnouncementLocNtService(IAnnouncementLocNtRepository announcementR
 
     public async Task<int> UpdateAsync(Guid id, AnnouncementUpdateRequest request)
     {
-        var existing = await _announcementRepo.GetByIdAsync(id)
-            ?? throw new InvalidDataException("Announcement is not found");
+        var existing = await _announcementRepo.GetByIdAsync(id);
+        if (existing == null)
+        {
+            return 0;
+        }
 
         request.Adapt(existing);
         existing.UpdatedAt = DateTime.UtcNow;
@@ -93,8 +96,11 @@ public class AnnouncementLocNtService(IAnnouncementLocNtRepository announcementR
     {
         try
         {
-            var existing = await _announcementRepo.GetByIdAsync(id)
-                ?? throw new InvalidDataException("Announcement is not found");
+            var existing = await _announcementRepo.GetByIdAsync(id);
+            if (existing == null)
+            {
+                return false;
+            }
 
             // Soft delete
             existing.IsDeleted = true;
