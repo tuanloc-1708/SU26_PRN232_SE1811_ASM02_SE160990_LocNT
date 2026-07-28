@@ -25,6 +25,8 @@ public class Mutations
         [Service] IAnnouncementLocNtService announcementService,
         [Service] IHttpContextAccessor httpContextAccessor)
     {
+        ValidateRequest(request);
+
         var userId = httpContextAccessor.HttpContext?.User?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
             ?? "anonymous";
 
@@ -34,10 +36,26 @@ public class Mutations
     // UPDATE — cập nhật announcement theo Guid (yêu cầu đăng nhập)
     [Authorize]
     public async Task<int> UpdateAsync(Guid id, AnnouncementUpdateRequest request, [Service] IAnnouncementLocNtService announcementService)
-        => await announcementService.UpdateAsync(id, request);
+    {
+        ValidateRequest(request);
+        return await announcementService.UpdateAsync(id, request);
+    }
 
     // DELETE — xoá mềm announcement theo Guid (yêu cầu đăng nhập)
     [Authorize]
     public async Task<bool> DeleteAsync(Guid id, [Service] IAnnouncementLocNtService announcementService)
         => await announcementService.DeleteAsync(id);
+
+    private void ValidateRequest(object request)
+    {
+        var context = new System.ComponentModel.DataAnnotations.ValidationContext(request, serviceProvider: null, items: null);
+        var validationResults = new List<System.ComponentModel.DataAnnotations.ValidationResult>();
+        bool isValid = System.ComponentModel.DataAnnotations.Validator.TryValidateObject(request, context, validationResults, validateAllProperties: true);
+
+        if (!isValid)
+        {
+            var errors = string.Join("; ", validationResults.Select(r => r.ErrorMessage));
+            throw new GraphQLException(ErrorBuilder.New().SetMessage(errors).SetCode("VALIDATION_ERROR").Build());
+        }
+    }
 }

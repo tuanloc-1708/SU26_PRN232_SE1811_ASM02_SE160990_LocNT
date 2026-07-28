@@ -87,7 +87,11 @@ public class AnnouncementLocNtService(IAnnouncementLocNtRepository announcementR
             return 0;
         }
 
-        request.Adapt(existing);
+        var config = new TypeAdapterConfig();
+        config.NewConfig<AnnouncementUpdateRequest, AnnouncementLocNt>()
+              .IgnoreNullValues(true);
+
+        request.Adapt(existing, config);
         existing.UpdatedAt = DateTime.UtcNow;
         return await _announcementRepo.UpdateAsync(existing);
     }
