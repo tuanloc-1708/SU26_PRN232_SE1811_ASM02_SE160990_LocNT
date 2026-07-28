@@ -4,9 +4,11 @@ using StudyHub.Services.LocNT.DTOs.Announcement;
 using StudyHub.Services.LocNT.DTOs.Common;
 
 using HotChocolate;
+using HotChocolate.Authorization;
 
 namespace StudyHub.GraphQLAPIWebApp.LocNT.GraphQL;
 
+[Authorize]
 public class Queries
 {
     // GET ALL — trả về toàn bộ announcements

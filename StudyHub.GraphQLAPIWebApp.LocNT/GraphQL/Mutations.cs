@@ -19,7 +19,7 @@ public class Mutations
     }
 
     // CREATE — tạo announcement mới (yêu cầu đăng nhập)
-    [Authorize]
+    [Authorize(Roles = new[] { "Admin" })]
     public async Task<int> CreateAsync(
         AnnouncementCreateRequest request,
         [Service] IAnnouncementLocNtService announcementService,
@@ -34,7 +34,7 @@ public class Mutations
     }
 
     // UPDATE — cập nhật announcement theo Guid (yêu cầu đăng nhập)
-    [Authorize]
+    [Authorize(Roles = new[] { "Admin" })]
     public async Task<int> UpdateAsync(Guid id, AnnouncementUpdateRequest request, [Service] IAnnouncementLocNtService announcementService)
     {
         ValidateRequest(request);
@@ -42,7 +42,7 @@ public class Mutations
     }
 
     // DELETE — xoá mềm announcement theo Guid (yêu cầu đăng nhập)
-    [Authorize]
+    [Authorize(Roles = new[] { "Admin" })]
     public async Task<bool> DeleteAsync(Guid id, [Service] IAnnouncementLocNtService announcementService)
         => await announcementService.DeleteAsync(id);
 
